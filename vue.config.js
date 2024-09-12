@@ -17,6 +17,35 @@ const port = process.env.port || process.env.npm_config_port || 9528 // dev port
 
 // All configuration item explanations can be find in https://cli.vuejs.org/config/
 module.exports = {
+  pluginOptions: {
+    // 引入electron-edge-js模块
+    electronBuilder: {
+      builderOptions: {
+        win: {
+          target: 'nsis'
+        },
+        nsis: {
+          // 是否一键安装，建议为 false，可以让用户点击下一步、下一步、下一步的形式安装程序，如果为true，当用户双击构建好的程序，自动安装程序并打开，即：一键安装（one-click installer）
+          oneClick: false,
+          // 允许请求提升。 如果为false，则用户必须使用提升的权限重新启动安装程序。
+          allowElevation: true,
+          // 允许修改安装目录，建议为 true，是否允许用户改变安装目录，默认是不允许
+          allowToChangeInstallationDirectory: true,
+          // 创建桌面图标
+          createDesktopShortcut: true,
+          // 创建开始菜单图标
+          createStartMenuShortcut: true
+        },
+        extraResources: {
+          // 安装程序时把指定的资源复制到程序根目录
+          from: 'resources/',
+          to: './'
+        }
+      },
+      nodeIntegration: true,
+      externals: ['electron-edge-js']
+    }
+  },
   /**
    * You will need to set publicPath if you plan to deploy your site under a sub path,
    * for example GitHub Pages. If you plan to deploy your site to https://foo.github.io/bar/,

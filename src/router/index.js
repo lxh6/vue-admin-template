@@ -45,13 +45,28 @@ export const constantRoutes = [
 
   {
     path: '/',
+    redirect: 'dll'
+  },
+
+  {
+    path: '/dashboard',
     component: Layout,
-    redirect: '/dashboard',
     children: [{
       path: 'dashboard',
       name: 'Dashboard',
       component: () => import('@/views/dashboard/index'),
       meta: { title: 'Dashboard', icon: 'dashboard' }
+    }]
+  },
+
+  {
+    path: '/dll',
+    component: Layout,
+    children: [{
+      path: '',
+      name: 'test',
+      component: () => import('@/views/electron-dll/index'),
+      meta: { title: 'Dll调用', icon: 'dashboard' }
     }]
   },
 
@@ -165,7 +180,7 @@ export const constantRoutes = [
 ]
 
 const createRouter = () => new Router({
-  // mode: 'history', // require service support
+  mode: 'hash', // require service support
   scrollBehavior: () => ({ y: 0 }),
   routes: constantRoutes
 })
