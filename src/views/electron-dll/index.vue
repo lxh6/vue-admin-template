@@ -18,7 +18,6 @@
 </template>
 
 <script>
-import { ipcRenderer } from 'electron'
 import DllFunc from '@/dll/index'
 
 export default {

@@ -51,6 +51,15 @@ export default {
     isCollapse() {
       return !this.sidebar.opened
     }
+  },
+  watch: {
+    routes: {
+      immediate: true,
+      deep: true,
+      handler(val) {
+        console.log('菜单', val)
+      }
+    }
   }
 }
 </script>
