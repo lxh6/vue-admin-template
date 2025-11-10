@@ -68,7 +68,7 @@ export default {
       this.drawingPoints.forEach((item, i) => {
         drawCtx.beginPath()
         drawCtx.arc(...item, 6, 0, 180)
-        drawCtx.fill() //填充
+        drawCtx.fill()
       })
 
       // 绘制动态区域

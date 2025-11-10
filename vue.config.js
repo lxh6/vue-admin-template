@@ -65,7 +65,17 @@ module.exports = {
       warnings: false,
       errors: true
     },
-    before: require('./mock/mock-server.js')
+    proxy: {
+      '/browser': {
+        target: 'http://xxx', // skywalking上传地址
+        changeOrigin: true
+      },
+      '/v3': {
+        target: 'http://xxx',
+        changeOrigin: true
+      }
+    }
+    // before: require('./mock/mock-server.js')
   },
   configureWebpack: {
     // provide the app's title in webpack's name field, so that
